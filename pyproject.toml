@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annualinsight"
+version = "0.1.0"
+description = "A grounded annual-report retrieval and analysis assistant"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "faiss-cpu>=1.8,<2",
+  "numpy>=1.24,<3",
+  "pydantic-settings>=2.2,<3",
+  "pypdf>=4,<7",
+  "sentence-transformers>=3,<6",
+  "streamlit>=1.36,<2",
+  "transformers>=4.41,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.6,<1",
+]
+llm = [
+  "openai>=1.40,<3",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

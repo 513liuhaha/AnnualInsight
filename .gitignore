@@ -1,0 +1,15 @@
+.env
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+data/uploads/*
+data/vector_stores/*
+data/reports/*
+!data/uploads/.gitkeep
+!data/vector_stores/.gitkeep
+!data/reports/.gitkeep
